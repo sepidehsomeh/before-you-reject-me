@@ -1,5 +1,4 @@
-# before-you-reject-me
-Accessible prototype for the Before You Reject Me hackathon
+
 # Before You Reject Me
 
 An accessible prototype built for the **Before You Reject Me** hackathon (December 2026).
