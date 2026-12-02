@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Reject Me</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, plain, reassuring; a friendly host, never a lecture.
+   IDEA: a welcome card handed over by a guide character, one idea per screen.
+   PICTURE: the job seeker's chosen guide, large on a sunflower-yellow slab, speaking in a bubble.
+   COLOUR and TYPE: off-white, near-black ink, deep blue actions, yellow slab; Atkinson Hyperlegible (made for low vision).
+   LAYOUT: one calm column, big targets, focus moves to each new heading. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf7,#14161a);--ink:light-dark(#14161a,#f4f2ec);--muted:light-dark(#3b4048,#cdd0d6);
+--card:light-dark(#ffffff,#1e2128);--line:light-dark(#14161a,#8a8f98);
+--act:light-dark(#1338a0,#a9c1ff);--actInk:light-dark(#ffffff,#0b1430);--sun:#ffd23f;--sunInk:#14161a;--ok:light-dark(#0b6b3a,#7fe0a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",Verdana,Arial,sans-serif;overflow-x:clip}
+a{color:var(--act);text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 7px var(--sun);border-radius:6px}
+.skip{position:absolute;left:12px;top:-80px;background:var(--sun);color:var(--sunInk);padding:12px 18px;font-weight:700;z-index:9}
+.skip:focus{top:12px}
+header.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px);border-bottom:2px solid var(--line)}
+.brand{font-weight:700;font-size:19px;color:var(--ink);text-decoration:none}
+.time{color:var(--muted);font-size:16px}
+main{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 56px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:0 0 16px;text-wrap:balance}
+h1:focus{outline:none;box-shadow:none}
+h2{font-size:24px;line-height:1.25;margin:32px 0 10px}
+p{margin:0 0 14px;max-width:65ch}
+.lead{font-size:21px}
+.stage{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;background:var(--sun);color:var(--sunInk);border-radius:24px;padding:clamp(16px,3vw,28px);margin:0 0 28px}
+.stage.big .av{width:clamp(130px,26vw,210px)}
+.av{width:96px;aspect-ratio:1;display:block}
+.bubble{background:#fff;color:#14161a;border:2px solid #14161a;border-radius:20px;padding:16px 20px;position:relative;font-size:19px}
+.bubble p{margin:0 0 8px}.bubble p:last-child{margin:0}
+.bubble::before{content:"";position:absolute;left:-12px;top:50%;width:20px;height:20px;background:#fff;border-left:2px solid #14161a;border-bottom:2px solid #14161a;transform:translateY(-50%) rotate(45deg)}
+.who{font-weight:700;display:block;margin-bottom:4px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:12px;font:700 18px/1.2 inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:2px solid var(--act);background:var(--act);color:var(--actInk)}
+.btn.alt{background:transparent;color:var(--act)}
+.btn:hover{filter:brightness(1.1)}
+ul.worries{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+ul.worries a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;min-height:64px;padding:16px 18px;background:var(--card);border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-size:19px;font-weight:700}
+ul.worries a:hover{border-color:var(--act)}
+.tag{font-size:15px;font-weight:700;color:var(--ok);white-space:nowrap}
+.tag.new{color:var(--muted);font-weight:400}
+.answer{font-size:22px;font-weight:700;margin:0 0 18px}
+.points{padding-left:1.2em;margin:0 0 20px}.points li{margin:0 0 10px;max-width:62ch}
+.note{background:var(--card);border:2px solid var(--line);border-left-width:10px;border-radius:12px;padding:16px 20px;margin:20px 0}
+.note h2{margin:0 0 6px;font-size:20px}
+.note p:last-child{margin:0}
+.prog{color:var(--muted);font-size:16px;margin:0 0 20px}
+ol.steps{padding-left:1.3em}ol.steps li{margin:0 0 12px}
+form{display:grid;gap:18px;max-width:520px}
+label,legend{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],input[type=email]{width:100%;font:18px inherit;font-family:inherit;padding:12px 14px;min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.check{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start}
+.check input{width:28px;height:28px;margin:2px 0 0;accent-color:var(--act)}
+.check label{font-weight:400;margin:0}
+.hint{color:var(--muted);font-size:16px;margin:0}
+fieldset{border:0;padding:0;margin:0}
+.avpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.avpick label{position:relative;display:grid;justify-items:center;gap:6px;padding:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;cursor:pointer;margin:0}
+.avpick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.avpick label:has(input:checked){border-color:var(--act);box-shadow:0 0 0 3px var(--act)}
+.avpick label:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.avpick .av{width:84px}
+.msg{border:2px solid var(--ok);border-radius:12px;padding:14px 18px;margin-top:16px}
+.msg:empty{display:none}
+footer{border-top:2px solid var(--line);padding:20px max(5vw,16px);color:var(--muted);font-size:16px;text-align:center}
+footer p{margin:0 auto 6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.bubble::before{left:50%;top:-12px;transform:translateX(-50%) rotate(135deg)}.btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){main>*{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(forced-colors:active){.stage,.bubble,.btn{border:2px solid CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top">
+  <a class="brand" href="#welcome">Before You Reject Me</a>
+  <span class="time">About 3 minutes · no sign-up</span>
+</header>
+<main id="main"></main>
+<div id="status" class="sr" aria-live="polite"></div>
+<footer>
+  <p>Hackathon prototype. General information only, not legal advice.</p>
+  <p><a href="#setup">Job seeker? Choose your guide</a></p>
+</footer>
+
+<script>
+{
+const AV = {
+  fox:{label:"Fox",svg:`<circle cx="100" cy="104" r="86" fill="#fff4d6"/><path d="M46 52 L70 104 L38 112Z M154 52 L130 104 L162 112Z" fill="#e8642c"/><path d="M52 64 L66 100 L48 104Z M148 64 L134 100 L152 104Z" fill="#2b1a12"/><path d="M40 104 Q100 30 160 104 Q150 160 100 176 Q50 160 40 104Z" fill="#f07a3a"/><path d="M62 128 Q100 108 138 128 Q126 170 100 176 Q74 170 62 128Z" fill="#fff"/><circle cx="78" cy="112" r="8" fill="#14161a"/><circle cx="122" cy="112" r="8" fill="#14161a"/><circle cx="81" cy="109" r="2.5" fill="#fff"/><circle cx="125" cy="109" r="2.5" fill="#fff"/><ellipse cx="100" cy="146" rx="10" ry="7" fill="#14161a"/><path d="M90 158 Q100 166 110 158" stroke="#14161a" stroke-width="4" fill="none" stroke-linecap="round"/>`},
+  robot:{label:"Robot",svg:`<circle cx="100" cy="104" r="86" fill="#e3ecff"/><line x1="100" y1="26" x2="100" y2="50" stroke="#14161a" stroke-width="6"/><circle cx="100" cy="24" r="10" fill="#e8642c"/><rect x="44" y="50" width="112" height="104" rx="26" fill="#5b7bd6"/><rect x="58" y="72" width="84" height="50" rx="16" fill="#14161a"/><circle cx="82" cy="97" r="10" fill="#7fe0ff"/><circle cx="118" cy="97" r="10" fill="#7fe0ff"/><rect x="78" y="132" width="44" height="8" rx="4" fill="#fff"/><rect x="30" y="86" width="14" height="32" rx="6" fill="#3f5bb0"/><rect x="156" y="86" width="14" height="32" rx="6" fill="#3f5bb0"/><rect x="66" y="154" width="68" height="22" rx="8" fill="#3f5bb0"/>`},
+  cat:{label:"Cat",svg:`<circle cx="100" cy="104" r="86" fill="#efe7ff"/><path d="M48 50 L80 80 L46 100Z M152 50 L120 80 L154 100Z" fill="#4b4453"/><circle cx="100" cy="112" r="62" fill="#5d5566"/><path d="M58 60 L74 82 L58 92Z M142 60 L126 82 L142 92Z" fill="#f4a6c0"/><ellipse cx="78" cy="104" rx="11" ry="13" fill="#c7f08a"/><ellipse cx="122" cy="104" rx="11" ry="13" fill="#c7f08a"/><ellipse cx="78" cy="106" rx="4" ry="9" fill="#14161a"/><ellipse cx="122" cy="106" rx="4" ry="9" fill="#14161a"/><path d="M93 128 L107 128 L100 136Z" fill="#f4a6c0"/><path d="M100 136 Q92 146 84 142 M100 136 Q108 146 116 142" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M40 124 L70 128 M40 138 L70 134 M160 124 L130 128 M160 138 L130 134" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`},
+  flower:{label:"Sunflower",svg:`<circle cx="100" cy="104" r="86" fill="#e5f6e8"/><rect x="94" y="120" width="12" height="70" rx="6" fill="#2f8a4a"/><path d="M106 160 Q140 140 150 160 Q128 176 106 168Z" fill="#3fa85d"/><g fill="#ffb81f">${Array.from({length:12},(_,i)=>`<ellipse cx="100" cy="46" rx="15" ry="30" transform="rotate(${i*30} 100 92)"/>`).join('')}</g><circle cx="100" cy="92" r="34" fill="#7a4a1c"/><circle cx="88" cy="88" r="5" fill="#14161a"/><circle cx="112" cy="88" r="5" fill="#14161a"/><path d="M86 102 Q100 114 114 102" stroke="#14161a" stroke-width="4" fill="none" stroke-linecap="round"/>`}
+};
+
+const W = [
+ {id:"w-job",q:"I don't know how a blind person could do this job.",a:"You don't need to work that out alone. The candidate already knows how they work.",
+  p:["Blind and partially sighted people work in almost every sector: law, IT, teaching, finance, health, customer service, admin, the arts and more.","Most tasks are done with skills, assistive technology, reasonable adjustments, or simply a different method.","Sight loss is a spectrum. Every person is different, so avoid guessing what someone can or can't do."],
+  n:["Try this at interview","Ask the same question you'd ask anyone: “How do you usually approach tasks like this?”"]},
+ {id:"w-cost",q:"Specialist equipment will cost too much.",a:"Often it costs little or nothing extra, and help may be available.",
+  p:["Many adjustments are free or cheap: digital documents instead of printed ones, a desk near a window or away from glare, the magnifier already built into Windows and macOS.","Access to Work is a UK government scheme. It may help pay for specialist equipment, assistive software, a support worker, and travel to work, where the person is eligible.","The disabled person applies. Depending on your organisation's size, you may be asked to share some costs."],
+  n:["Find out more","Read about the scheme on <a href=\"https://www.gov.uk/access-to-work\">GOV.UK: Access to Work</a>."]},
+ {id:"w-safe",q:"I'm worried about health and safety.",a:"Most risks are managed with ordinary workplace safety practice.",
+  p:["A short orientation of the building, routes and exits goes a long way.","Accessible information and, where useful, a personal emergency evacuation plan (PEEP), agreed with the person.","Small habits help everyone: keep walkways clear and say when things are moved."],
+  n:["Remember","A risk assessment should be about real risks, worked out with the person, not about assumptions."]},
+ {id:"w-care",q:"Someone will have to look after them all day.",a:"No. Blind and partially sighted people are independent adults.",
+  p:["They have managed their own lives, travel and work long before applying to you.","What helps is clear information, accessible systems and a heads-up when something changes.","Offering help is fine. Ask first, and accept the answer."],
+  n:["In short","They may need some adjustments. They don't need to be looked after."]},
+ {id:"w-words",q:"I might say the wrong thing.",a:"Plain, respectful language and open questions are usually enough.",
+  p:["“Blind”, “partially sighted” and “vision impaired” are all fine to use.","Everyday phrases like “see you later” or “have you seen this?” are fine too.","Speak to the person directly, and say your name when you join a conversation or a call."],
+  n:["If you get it wrong","A quick “sorry” and carrying on is all anyone expects."]},
+ {id:"w-tech",q:"I don't understand JAWS, NVDA or ZoomText.",a:"You don't need to be an expert before offering an interview.",
+  p:["Screen readers (such as JAWS, NVDA and Narrator) read out what is on the screen, or send it to a braille display.","Magnifiers (such as ZoomText and SuperNova) make the screen bigger and clearer. Phones and computers also have these built in.","The candidate knows their own set-up. Your part is to use accessible documents and systems."],
+  n:["Quick win","Send Word documents with proper headings, not scanned PDFs, and check that your online forms work with a keyboard alone."]}
+];
+
+const store = {get(k,d){try{const v=localStorage.getItem("byrm-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("byrm-"+k,JSON.stringify(v))}catch(e){}}};
+let cfg = store.get("cfg",{av:"fox",guide:"Pip",cand:"Sam"});
+const read = new Set(store.get("read",[]));
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg = (k,cls="av") => `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">${AV[k].svg}</svg>`;
+const guide = (lines,big) => `<div class="stage${big?" big":""}">${svg(cfg.av)}<div class="bubble"><span class="who">${esc(cfg.guide)} the ${esc(AV[cfg.av].label.toLowerCase())} says:</span>${lines.map(l=>`<p>${l}</p>`).join("")}</div></div>`;
+const C = () => esc(cfg.cand);
+
+const views = {
+ welcome:()=>({t:"Welcome",h:`<h1 tabindex="-1">Before you decide, a few quick answers</h1>
+  ${guide([`Hi, I'm ${esc(cfg.guide)}. Thank you for taking a few minutes.`,`${C()} shared this link so you can get answers to any questions about sight loss, and then focus on their skills.`],true)}
+  <p class="lead">Short, practical answers to common worries about hiring someone who is blind or partially sighted.</p>
+  <p>Pick only the questions you have. Each one takes under a minute.</p>
+  <div class="btns"><a class="btn" href="#worries">Show me the questions</a><a class="btn alt" href="#fair">Just the key message</a></div>`}),
+ worries:()=>({t:"Common questions",h:`<h1 tabindex="-1">What's on your mind?</h1>
+  ${guide([`Lots of employers wonder about these. Choose any that apply to you.`])}
+  <p class="prog">You have read ${read.size} of ${W.length}.</p>
+  <ul class="worries">${W.map(w=>`<li><a href="#${w.id}"><span>“${esc(w.q)}”</span><span class="tag${read.has(w.id)?"":" new"}">${read.has(w.id)?"✓ Read":"About 1 min"}</span></a></li>`).join("")}</ul>
+  <div class="btns"><a class="btn" href="#fair">I'm done, what now?</a></div>`}),
+ fair:()=>({t:"Judge the skills",h:`<h1 tabindex="-1">Judge the skills, not the sight loss</h1>
+  ${guide([`Thanks for reading. Here's the one thing to take away.`])}
+  <p class="lead">Please assess ${C()} against the job criteria, exactly as you would any other applicant.</p>
+  <ul class="points"><li>If ${C()} meets the standard, invite them to interview.</li><li>Not sure how something would work? Ask ${C()}. They are the expert on their own needs.</li><li>Employers have legal and ethical responsibilities here, including a duty to consider reasonable adjustments, such as accessible documents or extra time.</li></ul>
+  <p class="hint">This is general information, not legal advice.</p>
+  <div class="btns"><a class="btn" href="#next">What happens next</a><a class="btn alt" href="#worries">Back to the questions</a></div>`}),
+ next:()=>({t:"What happens next",h:`<h1 tabindex="-1">What happens next</h1>
+  <ol class="steps"><li><strong>Shortlist fairly.</strong> Use the same criteria for everyone.</li><li><strong>Ask about the interview.</strong> “Is there anything that would help you at interview?” Common answers: documents sent in advance in Word format, an accessible online platform, a little extra time, or clear directions to the building.</li><li><strong>Keep the interview about the job.</strong> Talk about skills and experience, not sight loss, unless ${C()} raises it.</li></ol>
+  <h2 id="tell">Let ${C()} know you visited (optional)</h2>
+  <p>It can be reassuring to know an employer took the time. Only fill this in if you want to.</p>
+  <form id="notify" novalidate aria-labelledby="tell">
+   <div><label for="n-name">Your name</label><input id="n-name" type="text" autocomplete="name"></div>
+   <div><label for="n-email">Your work email</label><input id="n-email" type="email" autocomplete="email" aria-describedby="n-email-h"><p class="hint" id="n-email-h">Used only to tell ${C()} who opened the link.</p></div>
+   <div class="check"><input id="n-ok" type="checkbox"><label for="n-ok">Yes, I'm happy for ${C()} to know I opened this link.</label></div>
+   <div><button class="btn" type="submit">Send</button></div>
+  </form>
+  <div id="n-msg" class="msg" role="status"></div>`}),
+ setup:()=>({t:"Choose your guide",h:`<h1 tabindex="-1">Choose your guide</h1>
+  <p class="lead">For the job seeker. Pick the character who welcomes employers to your link.</p>
+  <form id="setup">
+   <fieldset><legend>Guide character</legend><div class="avpick">${Object.keys(AV).map(k=>`<label>${svg(k)}<input type="radio" name="av" value="${k}"${k===cfg.av?" checked":""}><span>${AV[k].label}</span></label>`).join("")}</div></fieldset>
+   <div><label for="s-guide">Guide's name</label><input id="s-guide" type="text" value="${esc(cfg.guide)}" maxlength="20"></div>
+   <div><label for="s-cand">Your first name</label><input id="s-cand" type="text" value="${esc(cfg.cand)}" maxlength="30" aria-describedby="s-cand-h"><p class="hint" id="s-cand-h">Employers will see this name.</p></div>
+   <div class="btns"><button class="btn" type="submit">Save and preview</button></div>
+  </form>
+  <div id="s-msg" class="msg" role="status"></div>`})
+};
+W.forEach((w,i)=>{views[w.id]=()=>{const nx=W[i+1];return{t:w.q,h:`<p class="prog">Question ${i+1} of ${W.length}</p>
+  <h1 tabindex="-1">“${esc(w.q)}”</h1>
+  <p class="answer">${esc(w.a)}</p>
+  <ul class="points">${w.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+  <div class="note" role="note"><h2>${esc(w.n[0])}</h2><p>${w.n[1]}</p></div>
+  <div class="btns">${nx?`<a class="btn" href="#${nx.id}">Next question</a>`:`<a class="btn" href="#fair">See the key message</a>`}<a class="btn alt" href="#worries">All questions</a></div>`}}});
+
+const main = document.getElementById("main"), status = document.getElementById("status");
+let first = true;
+function show(){
+  let k = location.hash.slice(1); if(!views[k]) k = "welcome";
+  if(k.startsWith("w-")){read.add(k);store.set("read",[...read])}
+  const v = views[k]();
+  main.innerHTML = v.h;
+  document.title = v.t + " – Before You Reject Me";
+  if(!first){const h=main.querySelector("h1");h&&h.focus();status.textContent="";setTimeout(()=>status.textContent=v.t+" page",50)}
+  window.scrollTo(0,0); first=false; bind(k);
+}
+function bind(k){
+  const f = document.getElementById("notify");
+  if(f) f.addEventListener("submit",e=>{e.preventDefault();
+    const n=f.querySelector("#n-name"),m=f.querySelector("#n-email"),ok=f.querySelector("#n-ok"),out=document.getElementById("n-msg");
+    if(!ok.checked){out.textContent="Nothing sent. Tick the box if you'd like "+cfg.cand+" to know you visited.";ok.focus();return}
+    if(!n.value.trim()||!/^\S+@\S+\.\S+$/.test(m.value)){out.textContent="Please add your name and a valid email address.";(n.value.trim()?m:n).focus();return}
+    out.textContent="Thank you. In the finished tool, "+cfg.cand+" would now get a short notification. (Prototype: nothing was actually sent.)";});
+  const s = document.getElementById("setup");
+  if(s) s.addEventListener("submit",e=>{e.preventDefault();
+    cfg={av:s.querySelector("input[name=av]:checked").value,guide:s.querySelector("#s-guide").value.trim()||"Pip",cand:s.querySelector("#s-cand").value.trim()||"the candidate"};
+    store.set("cfg",cfg);
+    const out=document.getElementById("s-msg");out.innerHTML="";const a=document.createElement("a");a.href="#welcome";a.textContent="Saved. Preview what employers will see";out.append(a);});
+}
+window.addEventListener("hashchange",show);
+show();
+}
+</script>
+</body>
+</html>
